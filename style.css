@@ -1,0 +1,570 @@
+/* Day Pocket - 최종 정리: 감성적인 다이어리 스타일 및 반응형 레이아웃 */
+
+:root {
+  --bg-page: #fdfaf3;          /* 부드러운 크림색 배경 */
+  --bg-card: #ffffff;          /* 깨끗한 흰색 카드 */
+  --bg-cream: #fff9e6;         /* 연한 버터 옐로우 메모 영역 */
+  --bg-sky-soft: #eaf6ff;      /* 연한 하늘색 포인트 */
+  --sky-main: #7ec4f8;         /* 메인 하늘색 */
+  --sky-deep: #3d9be9;         /* 강조용 하늘색 */
+  --butter-main: #fde68a;      /* 메인 버터 옐로우 */
+  --butter-deep: #f5c451;      /* 강조용 옐로우 */
+  --text-main: #2d3748;
+  --text-sub: #64748b;
+  --border-soft: #e6eef5;
+  --shadow-card: 0 10px 28px rgba(100, 149, 196, 0.12);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  background-image: radial-gradient(#dbeafe 1px, transparent 1px);
+  background-size: 22px 22px;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--sky-deep);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.page-wrapper {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 20px 56px;
+}
+
+.pocket-board {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 1. 상단 헤더 & 진행률 카드 */
+.board-header {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.diary-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--butter-main);
+  color: #714b06;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1e3a5f;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.today-date {
+  margin-top: 6px;
+  font-size: 0.94rem;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+.progress-card {
+  background: linear-gradient(135deg, var(--bg-sky-soft), var(--bg-cream));
+  border: 1px solid #d8ecfc;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.progress-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #355070;
+}
+
+.progress-percent {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+}
+
+.progress-track {
+  width: 100%;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sky-main), var(--sky-deep));
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+
+.progress-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+.stat-pill strong {
+  color: var(--text-main);
+}
+
+/* 2. 입력 폼 카드 */
+.composer-card {
+  background: var(--bg-cream);
+  border: 1px solid #f7e6ad;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.section-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #355070;
+  margin-bottom: 12px;
+}
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row-main {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid #eadba6;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-input:focus {
+  border-color: var(--sky-main);
+  box-shadow: 0 0 0 3px rgba(126, 196, 248, 0.25);
+}
+
+.add-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--sky-deep);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add-btn:hover {
+  background: #2f89d6;
+}
+
+.add-btn:active {
+  transform: translateY(1px);
+}
+
+.form-row-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.meta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.meta-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #eadba6;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meta-control:focus {
+  border-color: var(--sky-main);
+  box-shadow: 0 0 0 3px rgba(126, 196, 248, 0.25);
+}
+
+/* 3. 필터 영역 */
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #f8fbff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-group-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  min-width: 36px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--text-sub);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: var(--bg-sky-soft);
+  border-color: var(--sky-main);
+  color: #1e3a5f;
+}
+
+.filter-btn.is-active {
+  background: var(--sky-deep);
+  border-color: var(--sky-deep);
+  color: #ffffff;
+}
+
+/* 4. 할 일 목록 영역 */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.list-header .section-heading {
+  margin-bottom: 0;
+}
+
+.list-hint {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.todo-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(100, 149, 196, 0.14);
+}
+
+.todo-check-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--sky-deep);
+  cursor: pointer;
+}
+
+.todo-text {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.todo-card.is-completed {
+  background: #f9fafb;
+  box-shadow: none;
+}
+
+.todo-card.is-completed .todo-text {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.todo-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.badge-tag {
+  background: var(--bg-sky-soft);
+  color: #1d4ed8;
+}
+
+.badge-tag.tag-study {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge-tag.tag-promise {
+  background: var(--bg-cream);
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.badge-tag.tag-life {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.badge-priority.priority-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-priority.priority-medium {
+  background: var(--butter-main);
+  color: #854d0e;
+}
+
+.badge-priority.priority-low {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.badge-date {
+  background: #f1f5f9;
+  color: var(--text-sub);
+}
+
+.delete-btn {
+  padding: 5px 11px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #dc2626;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.empty-state {
+  padding: 30px 16px;
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 0.92rem;
+  background: #fafcff;
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+}
+
+/* 5. 반응형 디자인 (태블릿 및 모바일) */
+@media (max-width: 680px) {
+  .page-wrapper {
+    padding: 18px 12px 36px;
+  }
+
+  .pocket-board {
+    padding: 20px 16px;
+    border-radius: 22px;
+    gap: 18px;
+  }
+
+  .board-header {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .app-title {
+    font-size: 1.65rem;
+  }
+
+  .composer-card {
+    padding: 16px;
+  }
+
+  .form-row-main {
+    flex-direction: column;
+  }
+
+  .todo-input,
+  .meta-control {
+    font-size: 16px; /* 모바일 브라우저 자동 확대 방지 */
+  }
+
+  .add-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .form-row-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .meta-field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .filter-section {
+    padding: 14px;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-btn {
+    min-height: 34px;
+  }
+
+  .todo-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .todo-meta {
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+  }
+
+  .delete-btn {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-row-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-field:last-child {
+    grid-column: auto;
+  }
+}
